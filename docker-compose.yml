@@ -1,0 +1,12 @@
+version: "3.9"
+
+services:
+  myapp:
+    image: myimage:latest
+    container_name: myapp
+    user: "${LOCAL_UID}:${LOCAL_GID}"
+    volumes:
+      - ./data:/app/data
+    environment:
+      - TZ=America/New_York
+    restart: unless-stopped
